@@ -1,0 +1,56 @@
+/* Điện thoại: 1 cột. Máy tính bảng: 2 cột. */
+.projects {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+
+@media (min-width: 768px) {
+  .projects {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+  }
+}
+
+.project-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 28px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  color: var(--text);
+  text-decoration: none;
+  transition: border-color 0.15s;
+}
+
+.project-card:hover {
+  border-color: var(--navy);
+}
+
+.project-card__meta {
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+
+.project-card__title {
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.project-card__role {
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.project-card__summary {
+  color: var(--muted);
+}
+
+.project-card__more {
+  margin-top: auto;
+  padding-top: 8px;
+  font-weight: 600;
+  color: var(--navy);
+}

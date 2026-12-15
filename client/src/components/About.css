@@ -1,0 +1,59 @@
+/* Điện thoại: ảnh trên, chữ dưới. Màn lớn: ảnh trái, chữ phải. */
+.about {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 32px;
+}
+
+.about__photo {
+  max-width: 280px;
+}
+
+.about__photo img,
+.about__photo-empty {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: var(--radius);
+}
+
+.about__photo-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 16px;
+  text-align: center;
+  font-size: 0.875rem;
+  color: var(--muted);
+  background: var(--bg-soft);
+  border: 1px dashed var(--border);
+}
+
+.about__text p {
+  max-width: 62ch;
+  font-size: 1.0625rem;
+}
+
+.about__text p + p {
+  margin-top: 16px;
+}
+
+@media (min-width: 768px) {
+  .about {
+    grid-template-columns: 240px 1fr;
+    gap: 48px;
+    align-items: start;
+  }
+}
+
+@media (min-width: 1024px) {
+  .about {
+    grid-template-columns: 300px 1fr;
+    gap: 72px;
+  }
+  .about__photo {
+    max-width: none;
+  }
+}

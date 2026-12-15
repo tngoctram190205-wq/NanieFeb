@@ -1,0 +1,72 @@
+.experience {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 48px;
+}
+
+@media (min-width: 1024px) {
+  .experience {
+    grid-template-columns: 1fr 1fr;
+    gap: 64px;
+  }
+}
+
+.timeline__title {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  padding-bottom: 12px;
+  border-bottom: 2px solid var(--navy);
+}
+
+.timeline__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* Điện thoại: thời gian ở trên. Màn vừa trở lên: thời gian bên trái. */
+.timeline__item {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 4px;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+@media (min-width: 768px) {
+  .timeline__item {
+    grid-template-columns: 150px 1fr;
+    gap: 24px;
+  }
+}
+
+.timeline__time {
+  font-size: 0.875rem;
+  color: var(--muted);
+  padding-top: 2px;
+}
+
+.timeline__role {
+  margin: 0;
+  font-size: 1.0625rem;
+  font-weight: 700;
+  color: var(--navy);
+}
+
+.timeline__org {
+  color: var(--text);
+}
+
+.timeline__details {
+  margin: 8px 0 0;
+  padding-left: 1.25em;
+  list-style: disc;
+  color: var(--muted);
+}
+
+.timeline__details li + li {
+  margin-top: 4px;
+}
