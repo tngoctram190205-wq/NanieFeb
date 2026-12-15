@@ -34,11 +34,42 @@
 }
 
 .header__nav a {
+  position: relative;
   color: var(--muted);
   text-decoration: none;
   font-size: 0.875rem;
   white-space: nowrap;
   padding: 4px 0;
+  transition: color 0.2s;
+}
+
+/* Đường gạch chân: ẩn sẵn (độ rộng 0), mục đang xem thì kéo dài từ giữa ra hai bên */
+.header__nav a::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--navy);
+  transform: scaleX(0);
+  transition: transform 0.25s ease;
+}
+
+.header__nav a.is-active {
+  color: var(--navy);
+}
+
+.header__nav a.is-active::after {
+  transform: scaleX(1);
+}
+
+/* Máy bật "giảm chuyển động" thì bỏ hiệu ứng kéo dài */
+@media (prefers-reduced-motion: reduce) {
+  .header__nav a::after {
+    transition: none;
+  }
 }
 
 @media (min-width: 768px) {

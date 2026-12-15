@@ -25,8 +25,8 @@
 }
 
 html {
-  scroll-behavior: smooth;
-  /* Khi bấm link nhảy tới một phần, chừa chỗ cho thanh đầu trang */
+  /* Hiệu ứng trượt mượt được làm bằng JavaScript (src/utils/scroll.js),
+     nên KHÔNG bật scroll-behavior: smooth ở đây để hai cái không "đánh nhau". */
   scroll-padding-top: calc(var(--header-height) + 16px);
 }
 
