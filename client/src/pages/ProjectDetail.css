@@ -1,0 +1,114 @@
+.detail {
+  padding: 40px 0 80px;
+}
+
+.detail__back {
+  display: inline-block;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  text-decoration: none;
+  margin-bottom: 32px;
+}
+
+.detail__back:hover {
+  text-decoration: underline;
+}
+
+.detail__header {
+  padding-bottom: 32px;
+  border-bottom: 2px solid var(--navy);
+}
+
+.detail__title {
+  font-size: clamp(1.75rem, 5vw, 2.75rem);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  margin-bottom: 24px;
+}
+
+/* Đơn vị / Thời gian / Vai trò: xếp dọc trên điện thoại, ngang trên màn lớn */
+.detail__facts {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+  margin: 0;
+}
+
+.detail__facts dt {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+}
+
+.detail__facts dd {
+  margin: 0;
+  font-weight: 600;
+}
+
+/* Mỗi mục: tiêu đề ở trên (điện thoại) hoặc bên trái (màn lớn) */
+.detail__block {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+  padding: 32px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.detail__label {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+
+.detail__num {
+  font-size: 0.875rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.detail__body {
+  max-width: 65ch;
+}
+
+.detail__list {
+  margin: 0;
+  padding-left: 1.25em;
+}
+
+.detail__list li + li {
+  margin-top: 8px;
+}
+
+.detail__footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 48px;
+}
+
+.detail__footer .btn {
+  flex: 1 1 200px;
+}
+
+@media (min-width: 768px) {
+  .detail {
+    padding: 56px 0 112px;
+  }
+  .detail__facts {
+    grid-template-columns: repeat(3, auto);
+    justify-content: start;
+    column-gap: 56px;
+  }
+  .detail__block {
+    grid-template-columns: 220px 1fr;
+    gap: 32px;
+    padding: 40px 0;
+  }
+  .detail__footer .btn {
+    flex: 0 0 auto;
+  }
+}

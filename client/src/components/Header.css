@@ -1,0 +1,76 @@
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: rgba(255, 255, 255, 0.96);
+  border-bottom: 1px solid var(--border);
+}
+
+/* Điện thoại: tên ở hàng trên, các link ở hàng dưới (vuốt ngang được) */
+.header__inner {
+  display: flex;
+  flex-direction: column;
+  padding-top: 12px;
+}
+
+.header__name {
+  font-weight: 700;
+  color: var(--navy);
+  text-decoration: none;
+  font-size: 1rem;
+}
+
+.header__nav {
+  display: flex;
+  gap: 10px;
+  justify-content: space-between; /* dàn đều 5 link cho vừa màn hình nhỏ */
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding: 8px 0 10px;
+}
+
+.header__nav::-webkit-scrollbar {
+  display: none;
+}
+
+.header__nav a {
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 0.875rem;
+  white-space: nowrap;
+  padding: 4px 0;
+}
+
+@media (min-width: 768px) {
+  .header__nav a {
+    font-size: 0.9375rem;
+  }
+}
+
+.header__nav a:hover {
+  color: var(--navy);
+}
+
+/* Điện thoại: thanh đầu trang cao hơn vì có 2 hàng */
+:root {
+  --header-height: 92px;
+}
+
+/* Máy tính bảng trở lên: tên và link nằm cùng một hàng */
+@media (min-width: 768px) {
+  :root {
+    --header-height: 64px;
+  }
+  .header__inner {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    height: var(--header-height);
+    padding-top: 0;
+  }
+  .header__nav {
+    gap: 28px;
+    justify-content: flex-end;
+    padding: 0;
+  }
+}
